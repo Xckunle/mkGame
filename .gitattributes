@@ -1,0 +1,83 @@
+* text=auto
+
+# Unity YAML assets - keep LF for merge friendliness
+*.meta text eol=lf
+*.unity text eol=lf
+*.asset text eol=lf
+*.prefab text eol=lf
+*.mat text eol=lf
+*.physicsMaterial2D text eol=lf
+*.physicMaterial text eol=lf
+*.anim text eol=lf
+*.controller text eol=lf
+*.overrideController text eol=lf
+*.playable text eol=lf
+*.renderTexture text eol=lf
+*.fontsettings text eol=lf
+*.guiskin text eol=lf
+*.giparams text eol=lf
+*.tree text eol=lf
+*.terrainlayer text eol=lf
+*.preset text eol=lf
+*.asmdef text eol=lf
+*.inputactions text eol=lf
+
+# Images and binary assets - do not diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.tga binary
+*.tif binary
+*.tiff binary
+*.psd binary
+*.ai binary
+*.pdf binary
+*.webp binary
+
+# Audio
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.aiff binary
+*.aif binary
+
+# Video
+*.mov binary
+*.mp4 binary
+*.avi binary
+*.mkv binary
+
+# 3D models / meshes
+*.fbx binary
+*.obj binary
+*.blend binary
+*.max binary
+*.ma binary
+*.mb binary
+*.mesh binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.fon binary
+
+# Other binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.jar binary
+*.bin binary
+*.zip binary
+*.7z binary
+*.rar binary
+*.apk binary
+*.aar binary
+
+# Unity asset bundles / library caches
+*.unitypackage binary
+*.assetbundle binary
+Library/
+Temp/
+Obj/
