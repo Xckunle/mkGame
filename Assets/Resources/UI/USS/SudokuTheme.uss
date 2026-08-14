@@ -1,0 +1,317 @@
+/* ============================================================
+   SudokuTheme.uss — 主题层（设计 tokens / 全局骨架 / 按钮体系 / 状态胶囊）
+   奶油/莫兰迪暖米风（Apple 灵感）· 2026-08-14 · 设计规范 v1.1
+   ============================================================ */
+
+/* ---------- 设计 tokens（规范 §7） ---------- */
+:root {
+    -unity-font: url("project://database/Assets/Art/Fonts/mengyati.ttf?fileID=12800000&guid=6e103e62a1c6d8a4b91fd12fa6c22b43&type=3#mengyati");
+
+    /* 色彩 */
+    --c-page: #F8F2F2;          /* 页面外层背景（最浅） */
+    --c-base: #ECD9D9;          /* 主内容区基底（暖米） */
+    --c-card: #FFFFFF;          /* 卡片/面板背景 */
+    --c-text: #2C2424;          /* 正文/标题（深暖灰） */
+    --c-text-2: #7A6666;        /* 次要文字（白卡 ≈5.4:1） */
+    --c-accent: #D48A8A;        /* 强调（豆沙） */
+    --c-accent-hover: #E09999;  /* 强调 hover（变浅） */
+    --c-accent-press: #C07878;  /* 强调按下（变深） */
+    --c-divider: #E9D4D4;       /* 分割线（极淡） */
+    --c-disabled: #C9B4B4;      /* 禁用态 */
+    --c-success: #9CB89C;       /* 成功（低饱和绿） */
+    --c-error: #C98080;         /* 错误（低饱和红） */
+    --c-hint: #E0C090;          /* 提示（柔和琥珀） */
+
+    /* 圆角 */
+    --r-card: 12px;
+    --r-button: 8px;
+    --r-cell: 6px;
+    --r-pill: 999px;
+
+    /* 阴影：运行时 USS 不支持 box-shadow（报 Unknown style property），
+       全局不定义阴影变量，层级靠底色/边框/遮罩表达（Apple 扁平风格可接受） */
+
+    /* 动效时长（过渡逐属性声明于 SudokuMotion.uss） */
+    --t-button: 150ms;
+    --t-card: 250ms;
+    --t-panel: 250ms;
+    --t-cell: 140ms;
+    --t-feedback: 500ms;
+}
+
+#app-root {
+    flex-grow: 1;
+}
+
+/* ---------- 全局骨架（规范 §6：PC 居中、竖屏壳、无侧边栏） ---------- */
+.game-app {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: var(--c-page);
+    color: var(--c-text);
+}
+
+.game-shell {
+    flex-grow: 1;
+    width: 100%;
+    max-width: 560px;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 26px 132px;
+    background-color: var(--c-base);
+}
+
+.game-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+}
+
+.page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--c-text);
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+}
+
+.page-summary {
+    color: var(--c-text-2);
+    font-size: 14px;            /* P9：12px 落基底不达标，放大 ≥14px */
+    font-weight: 400;
+    -unity-text-align: middle-center;
+}
+
+/* ---------- 按钮体系（4 级，规范 §4.2） ---------- */
+/* 主按钮：浅豆沙底 + 深字（对比度 ≈5.6:1，规范 §1.3 定案） */
+.primary-button {
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--r-button);
+    background-color: var(--c-accent);
+    color: var(--c-text);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.primary-button:hover {
+    background-color: var(--c-accent-hover);
+}
+
+.primary-button:active {
+    background-color: var(--c-accent-press);
+}
+
+.primary-button:disabled {
+    background-color: var(--c-disabled);
+    color: #8A7777;
+}
+
+/* 次按钮：透明底 + 1px 豆沙描边 */
+.menu-button {
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 20px;
+    border-width: 1px;
+    border-color: var(--c-accent);
+    border-radius: var(--r-button);
+    background-color: transparent;
+    color: var(--c-accent);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.menu-button:hover {
+    background-color: rgba(212, 138, 138, 0.08);
+    color: var(--c-accent-press);
+}
+
+.menu-button:disabled {
+    border-color: var(--c-disabled);
+    color: var(--c-disabled);
+    background-color: transparent;
+}
+
+/* 文字按钮：无底无框 */
+.ghost-button {
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: var(--r-button);
+    background-color: transparent;
+    color: var(--c-accent);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.ghost-button:hover {
+    color: var(--c-accent-press);
+}
+
+.ghost-button:disabled {
+    color: var(--c-disabled);
+}
+
+/* 危险按钮：低饱和红浅底 */
+.danger-button {
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: var(--r-button);
+    background-color: rgba(201, 128, 128, 0.12);
+    color: var(--c-error);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.danger-button:hover {
+    background-color: rgba(201, 128, 128, 0.22);
+}
+
+.danger-button:disabled {
+    opacity: 0.4;
+}
+
+/* 圆形导航按钮（返回 ‹ / 帮助 ?） */
+.round-button {
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: var(--r-pill);
+    background-color: var(--c-card);
+    color: var(--c-accent);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.round-button:hover {
+    background-color: rgba(212, 138, 138, 0.08);
+    color: var(--c-accent-press);
+}
+
+.round-button:disabled {
+    color: var(--c-disabled);
+}
+
+/* ---------- 焦点态（P12：键盘可达性，Tab 导航）
+   注意：Unity 2022.3 USS 伪类列表不含 :focus-visible（报 Unknown pseudo class），
+   且 outline/box-shadow 系列属性运行时不支持；故用 :focus + 背景提亮表达焦点，
+   不改变布局。副作用：鼠标点击后元素保持焦点也会显示该背景，切换页面即消失。 */
+.primary-button:focus,
+.menu-button:focus,
+.ghost-button:focus,
+.danger-button:focus,
+.round-button:focus,
+.language-chip:focus,
+.rule:focus {
+    background-color: rgba(212, 138, 138, 0.16);
+}
+
+/* ---------- 状态胶囊 ---------- */
+.status-pill {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-width: 106px;
+    height: 42px;
+    padding: 5px 13px;
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: var(--r-pill);
+    background-color: var(--c-card);
+    font-size: 13px;
+    color: var(--c-text);
+}
+
+.cat-progress {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--c-text);
+}
+
+.cat-progress strong {
+    color: var(--c-success);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fish-status {
+    overflow: visible;
+}
+
+.fish {
+    font-size: 20px;
+    opacity: 0.3;
+}
+
+.fish.active {
+    opacity: 1;
+}
+
+/* ---------- 对局页信息 ---------- */
+.game-timer {
+    color: var(--c-text-2);
+    font-size: 13px;
+    font-weight: 400;
+    -unity-text-align: middle-center;
+}
+
+.game-help-link {
+    color: var(--c-accent);
+    font-size: 12px;
+    font-weight: 400;
+    -unity-text-align: middle-center;
+}
+
+.game-help-link:hover {
+    color: var(--c-accent-press);
+}
+
+.game-announcement {
+    color: var(--c-text-2);
+    font-size: 12px;
+    font-weight: 400;
+    -unity-text-align: middle-center;
+}
+
+/* ---------- 空态 ---------- */
+.standalone-empty {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    padding: 32px;
+}
+
+.empty-cat {
+    width: 120px;
+    height: 120px;
+}
+
+.no-scores-label {
+    margin-top: 12px;
+    color: var(--c-text-2);
+    font-size: 14px;
+    font-weight: 400;
+    -unity-text-align: middle-center;
+}

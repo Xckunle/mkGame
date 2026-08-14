@@ -1,0 +1,245 @@
+/* ============================================================
+   SudokuGameplay.uss — 游戏核心层（盘面 / 格子 / 规则 / 控制 / 对话框）
+   奶油/莫兰迪暖米风（Apple 灵感）· 2026-08-14 · 设计规范 v1.1
+   ============================================================ */
+
+.gameplay-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.game-status {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.game-board-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 12px;
+}
+
+/* ---------- 规则切换 ---------- */
+.game-rules {
+    flex-direction: row;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 12px;
+    padding: 5px;
+    gap: 5px;
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: var(--r-button);
+    background-color: rgba(255, 255, 255, 0.72);
+}
+
+.rule {
+    flex-grow: 1;
+    min-height: 44px;
+    padding: 6px 7px;
+    border-radius: var(--r-button);
+    background-color: transparent;
+    color: var(--c-text-2);
+    font-size: 12px;
+    font-weight: 400;
+    -unity-text-align: middle-center;
+}
+
+.rule:hover {
+    background-color: rgba(212, 138, 138, 0.08);
+    color: var(--c-text);
+}
+
+.rule.active {
+    background-color: var(--c-accent);
+    color: var(--c-text);
+}
+
+/* ---------- 盘面 ---------- */
+.puzzle-board {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1;
+    margin-top: 14px;
+    padding-bottom: 16px;
+    padding-top: 16px;
+    padding-left: 18px;
+    gap: 5px; /* 与 GameplayController.LayoutCells 的 gap 常量保持一致 */
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: var(--r-card);
+    background-color: var(--c-card);
+}
+
+/* 格子尺寸由代码精确计算（flexGrow=0），此规则仅负责内容对齐与底色 */
+.puzzle-cell {
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r-cell);
+    background-color: #FDF8F8;
+}
+
+/* 区域 9 色（莫兰迪低饱和系，玩法核心，规范 §5.1） */
+.cell-region-0 { background-color: #D9A6A6; }  /* 灰粉 */
+.cell-region-1 { background-color: #D9B087; }  /* 灰杏（偏橙，与橄榄拉开色相） */
+.cell-region-2 { background-color: #A4A96E; }  /* 灰橄榄（偏绿压暗，与杏区分） */
+.cell-region-3 { background-color: #A8B8A0; }  /* 灰绿 */
+.cell-region-4 { background-color: #9FB6B8; }  /* 灰青 */
+.cell-region-5 { background-color: #A3A8C9; }  /* 灰蓝 */
+.cell-region-6 { background-color: #C0A3C9; }  /* 灰紫 */
+.cell-region-7 { background-color: #C9A6B8; }  /* 豆沙紫粉 */
+.cell-region-8 { background-color: #B8A8A8; }  /* 灰棕 */
+
+/* hover 提亮：半透明白覆盖在区域色上（透出盘面白底） */
+.puzzle-cell:hover {
+    background-color: rgba(255, 255, 255, 0.42);
+}
+
+/* 猫格：白底 + 猫字符 */
+.puzzle-cell.is-cat {
+    background-color: var(--c-card);
+}
+
+/* 标记 glyph 定色（P5：#7A6666 深灰易读；本玩法无 given/user 数字填充）
+   注意：默认 display:none（不占布局空间，cell 尺寸完全由 C# 精确控制），
+   由父级状态类 .is-marked / .is-cat 切换显示。 */
+.cell-mark {
+    display: none;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--c-text-2);
+}
+
+.puzzle-cell.is-marked .cell-mark {
+    display: flex;
+}
+
+.cell-cat {
+    display: none;
+    font-size: 26px;
+}
+
+.puzzle-cell.is-cat .cell-cat {
+    display: flex;
+}
+
+.puzzle-cell.is-automarked {
+    opacity: 0.55;
+}
+
+/* 反馈态（500ms 消退过渡在 SudokuMotion.uss） */
+.puzzle-cell.mistake {
+    background-color: rgba(201, 128, 128, 0.25);
+}
+
+.puzzle-cell.hint-target {
+    background-color: rgba(224, 192, 144, 0.45);
+}
+
+/* ---------- 控制栏 ---------- */
+.game-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 14px;
+}
+
+.control {
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    height: 44px;
+    padding: 0 14px;
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: var(--r-button);
+    background-color: var(--c-card);
+    color: var(--c-text);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.control:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+}
+
+.control.active {
+    background-color: var(--c-accent);
+    border-color: var(--c-accent);
+    color: var(--c-text);
+}
+
+.control.disabled {
+    opacity: 0.4;
+}
+
+/* ---------- 对话框 ---------- */
+.dialog-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(44, 36, 36, 0.40);
+}
+
+.dialog-card {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 360px;
+    padding: 22px;
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: 20px;
+    background-color: var(--c-card);
+}
+
+.dialog-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--c-text);
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+}
+
+.dialog-body {
+    margin-top: 10px;
+    color: var(--c-text-2);
+    font-size: 14px;
+    font-weight: 400;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.dialog-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.dialog-actions .ghost-button,
+.dialog-actions .primary-button,
+.dialog-actions .danger-button {
+    flex-grow: 1;
+}

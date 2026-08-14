@@ -1,0 +1,322 @@
+/* ============================================================
+   SudokuPanels.uss — 面板层（主菜单 / 选关 / 排行 / 设置 / 玩法说明）
+   奶油/莫兰迪暖米风（Apple 灵感）· 2026-08-14 · 设计规范 v1.1
+   ============================================================ */
+
+/* ---------- 主菜单 ---------- */
+.menu-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.menu-cat {
+    width: 150px;
+    height: 150px;
+    margin-top: 12px;
+    background-image: url("project://database/Assets/Art/Cat.png?fileID=2800000&guid=7679773058d883a48b055df993f9c7ed&type=3#Cat");
+}
+
+.menu-title {
+    font-size: 42px;            /* 装饰性主标题（规范 §9 保留） */
+    font-weight: 700;
+    color: var(--c-text);
+    letter-spacing: 6px;        /* P6：字距做层次（萌雅体单字重） */
+    -unity-text-align: middle-center;
+}
+
+.menu-subtitle {
+    margin-top: 6px;
+    color: var(--c-text-2);
+    font-size: 14px;            /* P9：≥14px 落基底达标 */
+    font-weight: 400;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+}
+
+.menu-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 24px;
+    gap: 10px;
+}
+
+/* 主菜单 How to play 固定宽度（原 UXML 内联样式迁入） */
+#btn-howto {
+    width: 290px;
+}
+
+/* ---------- 选关 ---------- */
+.level-select-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    width: 100%;
+}
+
+.level-scroll {
+    flex-grow: 1;
+}
+
+.level-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 4px;
+}
+
+/* 瓦片：白卡无阴影（80 瓦片性能约束，规范 §3.2）；状态色见下 */
+.level-tile {
+    width: 64px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r-card);
+    background-color: var(--c-card);
+    color: var(--c-text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* hover：上浮 2px + 默认态微提亮（P10；状态色规则后置覆盖背景） */
+.level-tile:hover {
+    background-color: #FDF8F8;
+    translate: 0 -2px;          /* P3：独立 translate，避免覆盖 */
+}
+
+.level-tile.done {
+    background-color: rgba(156, 184, 156, 0.25);
+    color: #6E8B6E;
+}
+
+.level-tile.current {
+    background-color: var(--c-accent);
+    color: var(--c-text);
+}
+
+.level-tile.locked {
+    background-color: #F0E4E4;
+    color: var(--c-disabled);
+}
+
+/* locked 不响应 hover（P10） */
+.level-tile.locked:hover {
+    background-color: #F0E4E4;
+    translate: 0 0;
+}
+
+.level-tile-number {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.level-tile-size {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.65;
+}
+
+.level-tile-state {
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #6E8B6E;
+    -unity-text-align: middle-right;
+}
+
+.level-tile.current .level-tile-state {
+    color: var(--c-text);
+}
+
+.level-tile.locked .level-tile-state {
+    color: var(--c-disabled);
+}
+
+/* ---------- 排行 ---------- */
+.ranking-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    width: 100%;
+}
+
+.ranking-list {
+    flex-grow: 1;
+}
+
+.ranking-row {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    margin-bottom: 8px;
+    padding: 6px 14px;
+    border-radius: var(--r-card);
+    background-color: var(--c-card);
+}
+
+.ranking-row:hover {
+    background-color: var(--c-page);
+    translate: 0 -2px;
+}
+
+.ranking-rank {
+    width: 40px;
+    color: var(--c-accent);
+    font-size: 16px;
+    font-weight: 700;
+    -unity-text-align: middle-left;
+}
+
+.ranking-date {
+    flex-grow: 1;
+    color: var(--c-text-2);
+    font-size: 13px;
+    font-weight: 400;
+    -unity-text-align: middle-left;
+}
+
+.ranking-time {
+    color: var(--c-text);
+    font-size: 15px;
+    font-weight: 700;
+    -unity-text-align: middle-right;
+}
+
+/* ---------- 设置 ---------- */
+.settings-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    width: 100%;
+}
+
+.settings-scroll {
+    flex-grow: 1;
+}
+
+.settings-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 58px;
+    margin-bottom: 10px;
+    padding: 8px 14px;
+    border-radius: var(--r-card);
+    background-color: var(--c-card);
+}
+
+.settings-row-text {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.settings-row-title {
+    color: var(--c-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.settings-row-description {
+    margin-top: 2px;
+    color: var(--c-text-2);     /* 白卡上 12px 达标（≈5.4:1） */
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.settings-toggle {
+    margin-left: 12px;
+}
+
+/* Toggle 开启态统一豆沙（Unity 主题变量，T6 截图确认） */
+.settings-toggle:checked {
+    --unity-colors-toggle-checkmark: var(--c-accent);
+}
+
+.language-row {
+    flex-direction: row;
+    gap: 8px;
+    margin-left: 12px;
+}
+
+.language-chip {
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    background-color: #F0E4E4;
+    color: var(--c-text-2);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.language-chip:hover {
+    background-color: rgba(212, 138, 138, 0.16);
+}
+
+.language-chip.selected {
+    background-color: var(--c-accent);
+    color: var(--c-text);
+}
+
+/* ---------- 玩法说明 ---------- */
+.howto-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    width: 100%;
+}
+
+.howto-scroll {
+    flex-grow: 1;
+}
+
+/* 说明卡：白卡 + 淡描边（运行时不支持 box-shadow，层级靠边框表达） */
+.guide-card {
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 16px;
+    border-width: 1px;
+    border-color: var(--c-divider);
+    border-radius: var(--r-card);
+    background-color: var(--c-card);
+}
+
+.guide-card:hover {
+    translate: 0 -4px;
+}
+
+.guide-card-title {
+    color: var(--c-text);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.guide-card-body {
+    margin-top: 6px;
+    color: var(--c-text-2);
+    font-size: 14px;
+    font-weight: 400;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.guide-mini-board {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 150px;
+    height: 150px;
+    margin-top: 10px;
+}
+
+.guide-mini-cell {
+    width: 25px;
+    height: 25px;
+}

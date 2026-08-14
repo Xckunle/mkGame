@@ -1,0 +1,102 @@
+/* ============================================================
+   SudokuMotion.uss — 动效层（全部 transition 定义）
+   奶油/莫兰迪暖米风（Apple 灵感）· 2026-08-14 · 设计规范 v1.1
+   - 全 longhand，禁 transition: all（P2）
+   - hover 用独立 translate、active 用独立 scale（P3，避免互相覆盖）
+   - 面板显隐不写 opacity 过渡（P1 决策：display 切换过渡不触发）
+   ============================================================ */
+
+/* reduce-motion：全部过渡/动画归零（P7；现无 keyframes，animation 部分为防御） */
+#app-root.reduce-motion * {
+    transition-duration: 0s;
+    animation-duration: 0s;
+    animation-name: none;
+}
+
+/* ---------- 按钮/开关类（150ms，规范 §3.3） ---------- */
+.round-button,
+.menu-button,
+.primary-button,
+.ghost-button,
+.danger-button,
+.control,
+.rule,
+.language-chip {
+    transition-property: background-color, color, border-color, opacity, scale;
+    transition-duration: var(--t-button);
+    transition-timing-function: ease-out;
+}
+
+/* ---------- 卡片/瓦片类（250ms，含 hover 上浮） ---------- */
+.level-tile,
+.ranking-row,
+.guide-card {
+    transition-property: background-color, color, translate, opacity;
+    transition-duration: var(--t-card);
+    transition-timing-function: ease-out;
+}
+
+/* ---------- 盘面格（140ms） ---------- */
+.puzzle-cell {
+    transition-property: opacity, background-color, scale;
+    transition-duration: var(--t-cell);
+    transition-timing-function: ease-out;
+}
+
+.puzzle-cell:active {
+    scale: 0.97;                /* 按下反馈（原空值 transform 已补为独立 scale，P3） */
+}
+
+/* 盘面生成：淡入上浮（320ms，动画登记表 P14） */
+.puzzle-cell.landing {
+    transition-property: translate, background-color;
+    transition-duration: 320ms;
+    transition-timing-function: ease-out;
+}
+
+/* 撤销：淡出（200ms） */
+.puzzle-cell.rewinding {
+    transition-property: opacity;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+    opacity: 0;
+}
+
+/* 落子盖章（200ms）
+   注意：cell-mark 已改为 display:none/flex 切换（display 不参与过渡），
+   此处 opacity 过渡不生效；若 C# 未来接线盖章动画，需在切换显示后
+   手动补 opacity 关键帧或用 transition 前先置 scale(0.6) 起点。 */
+.puzzle-cell.stamping .cell-mark {
+    transition-property: scale, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+}
+
+/* 错误/提示反馈消退（500ms） */
+.puzzle-cell.mistake,
+.puzzle-cell.hint-target {
+    transition-property: background-color;
+    transition-duration: var(--t-feedback);
+    transition-timing-function: ease-out;
+}
+
+/* 通关庆祝（500ms） */
+#app-root.celebrating .puzzle-cell.is-cat {
+    transition-property: translate;
+    transition-duration: 500ms;
+    transition-timing-function: ease-out;
+}
+
+/* 对话框：显示由 C# display 控制（P1 不写淡入），仅保留交互过渡 */
+.dialog-card {
+    transition-property: opacity, translate;
+    transition-duration: 220ms;
+    transition-timing-function: ease-out;
+}
+
+/* 菜单猫漂浮（装饰，保留原 1200ms 语义） */
+.menu-cat {
+    transition-property: translate;
+    transition-duration: 1200ms;
+    transition-timing-function: ease-out;
+}

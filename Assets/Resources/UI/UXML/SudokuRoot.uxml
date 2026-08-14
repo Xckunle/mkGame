@@ -1,0 +1,167 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Resources/UI/USS/SudokuGameplay.uss?fileID=7433441132597879392&amp;guid=0279a9e3abcf3a249ab3a231940ec1a8&amp;type=3#SudokuGameplay" />
+    <Style src="project://database/Assets/Resources/UI/USS/SudokuMotion.uss?fileID=7433441132597879392&amp;guid=6eb13b4c960dab24291ff68fe79d60ab&amp;type=3#SudokuMotion" />
+    <Style src="project://database/Assets/Resources/UI/USS/SudokuPanels.uss?fileID=7433441132597879392&amp;guid=9542d799cddaee144b67af44402d1759&amp;type=3#SudokuPanels" />
+    <Style src="project://database/Assets/Resources/UI/USS/SudokuTheme.uss?fileID=7433441132597879392&amp;guid=77fff5691aacf2e44909a31dfe0a53b7&amp;type=3#SudokuTheme" />
+    <ui:VisualElement name="app-root" class="game-app">
+        <ui:VisualElement name="screen-home" class="game-shell">
+            <ui:VisualElement class="menu-panel">
+                <ui:Image name="menu-cat" class="menu-cat" />
+                <ui:Label name="menu-title" text="猫咪数独" class="menu-title" />
+                <ui:Label name="menu-subtitle" text="给聪明猫奴的治愈系数独游戏。" class="menu-subtitle" />
+                <ui:VisualElement class="menu-actions">
+                    <ui:Button name="btn-play" text="Play" class="primary-button" />
+                    <ui:Button name="btn-daily" text="Daily Puzzle" class="menu-button" />
+                    <ui:Button name="btn-ranking" text="Leaderboard" class="menu-button" />
+                    <ui:Button name="btn-settings" text="Settings" class="menu-button" />
+                </ui:VisualElement>
+                <ui:Button name="btn-howto" text="How to play" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="screen-levels" class="game-shell" style="display: none;">
+            <ui:VisualElement class="page-header">
+                <ui:Button name="btn-back-levels" text="‹" class="round-button" />
+                <ui:Label text="Levels" class="page-title" />
+                <ui:Label name="levels-summary" text="0 / 80" class="page-summary" />
+            </ui:VisualElement>
+            <ui:VisualElement class="level-select-panel">
+                <ui:ScrollView name="level-scroll" class="level-scroll">
+                    <ui:VisualElement name="level-grid" class="level-grid" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="screen-gameplay" class="game-shell" style="display: none;">
+            <ui:VisualElement class="page-header">
+                <ui:Button name="btn-back-game" text="‹" class="round-button" />
+                <ui:Label name="game-title" text="Level 1" class="page-title" />
+                <ui:Button name="btn-help" text="?" class="round-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gameplay-panel">
+                <ui:VisualElement class="game-status">
+                    <ui:VisualElement class="status-pill">
+                        <ui:Label name="cat-progress" text="🐱 0 / 5" class="cat-progress" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="status-pill fish-status">
+                        <ui:Label name="fish-0" text="🐟" class="fish active" />
+                        <ui:Label name="fish-1" text="🐟" class="fish active" />
+                        <ui:Label name="fish-2" text="🐟" class="fish active" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="game-board-meta">
+                    <ui:Label name="game-timer" text="0:00" class="game-timer" />
+                    <ui:Label name="game-help-link" text="Need help?" class="game-help-link" />
+                    <ui:Label name="game-announcement" class="game-announcement" />
+                </ui:VisualElement>
+                <ui:VisualElement name="puzzle-board" class="puzzle-board" />
+                <ui:VisualElement class="game-rules">
+                    <ui:Button name="rule-color" text="Color" class="rule" />
+                    <ui:Button name="rule-line" text="Line" class="rule" />
+                    <ui:Button name="rule-touch" text="Touch" class="rule" />
+                </ui:VisualElement>
+                <ui:VisualElement class="game-controls">
+                    <ui:Button name="btn-mark" text="Mark" class="control" />
+                    <ui:Button name="btn-cat" text="Cat" class="control" />
+                    <ui:Button name="btn-undo" text="Undo" class="control" />
+                    <ui:Button name="btn-hint" text="Hint" class="control" />
+                    <ui:Button name="btn-reset" text="Reset" class="control" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="screen-ranking" class="game-shell" style="display: none;">
+            <ui:VisualElement class="page-header">
+                <ui:Button name="btn-back-ranking" text="‹" class="round-button" />
+                <ui:Label name="ranking-title" text="Leaderboard" class="page-title" />
+                <ui:Label name="ranking-summary" class="page-summary" />
+            </ui:VisualElement>
+            <ui:VisualElement class="ranking-panel">
+                <ui:ScrollView name="ranking-scroll" class="ranking-list">
+                    <ui:VisualElement name="ranking-list" class="ranking-list" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="screen-settings" class="game-shell" style="display: none;">
+            <ui:VisualElement class="page-header">
+                <ui:Button name="btn-back-settings" text="‹" class="round-button" />
+                <ui:Label name="settings-title" text="Settings" class="page-title" />
+                <ui:Label name="settings-summary" class="page-summary" />
+            </ui:VisualElement>
+            <ui:VisualElement class="settings-panel">
+                <ui:ScrollView name="settings-scroll" class="settings-scroll">
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="language" text="Language" class="settings-row-title" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="language-row">
+                            <ui:Button name="lang-en" text="EN" class="language-chip" />
+                            <ui:Button name="lang-zh" text="中文" class="language-chip" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="music-title" text="Music" class="settings-row-title" />
+                            <ui:Label name="music-desc" class="settings-row-description" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-music" class="settings-toggle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="sound-title" text="Sound" class="settings-row-title" />
+                            <ui:Label name="sound-desc" class="settings-row-description" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-sound" class="settings-toggle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="haptics-title" text="Haptics" class="settings-row-title" />
+                            <ui:Label name="haptics-desc" class="settings-row-description" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-haptics" class="settings-toggle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="reduced-title" text="Reduced motion" class="settings-row-title" />
+                            <ui:Label name="reduced-desc" class="settings-row-description" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-reduced" class="settings-toggle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="automark-title" text="Auto mark" class="settings-row-title" />
+                            <ui:Label name="automark-desc" class="settings-row-description" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="toggle-automark" class="settings-toggle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:VisualElement class="settings-row-text">
+                            <ui:Label name="reset-title" text="Reset progress" class="settings-row-title" />
+                            <ui:Label name="reset-desc" class="settings-row-description" />
+                        </ui:VisualElement>
+                        <ui:Button name="btn-reset-progress" text="Reset" class="danger-button" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="screen-howto" class="game-shell" style="display: none;">
+            <ui:VisualElement class="page-header">
+                <ui:Button name="btn-back-howto" text="‹" class="round-button" />
+                <ui:Label text="How to play" class="page-title" />
+                <ui:Label class="page-summary" />
+            </ui:VisualElement>
+            <ui:VisualElement class="howto-panel">
+                <ui:ScrollView name="howto-scroll" class="howto-scroll">
+                    <ui:VisualElement name="howto-list" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="dialog-overlay" class="dialog-overlay" style="display: none;">
+            <ui:VisualElement class="dialog-card">
+                <ui:Label name="dialog-title" class="dialog-title" />
+                <ui:Label name="dialog-body" class="dialog-body" />
+                <ui:VisualElement class="dialog-actions">
+                    <ui:Button name="dialog-cancel" text="Cancel" class="ghost-button" />
+                    <ui:Button name="dialog-confirm" text="OK" class="primary-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
