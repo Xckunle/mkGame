@@ -63,6 +63,9 @@ ExportedObj/
 tools/*/bin/
 tools/*/obj/
 
+# Local environment config (contains machine-specific paths)
+.unity-compile.config.ps1
+
 # Logs
 Logs/
 
