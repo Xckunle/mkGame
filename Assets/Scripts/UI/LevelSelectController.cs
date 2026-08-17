@@ -64,6 +64,15 @@ namespace MKG.Sudoku.UI
 
                 card.tooltip = $"{copy.level} {LevelLibrary.GameLevels[levelIndex].id}";
 
+                // state 先添加，作为卡片顶行；无状态文案时不占位（避免空 Label 挤压布局）
+                string stateText = completed ? copy.completedLabel : current ? copy.currentLevel : "";
+                if (!string.IsNullOrEmpty(stateText))
+                {
+                    var state = new Label(stateText);
+                    state.AddToClassList("level-tile-state");
+                    card.Add(state);
+                }
+
                 var number = new Label(LevelLibrary.GameLevels[levelIndex].id.ToString());
                 number.AddToClassList("level-tile-number");
                 card.Add(number);
@@ -71,10 +80,6 @@ namespace MKG.Sudoku.UI
                 var size = new Label($"{LevelLibrary.GameLevels[levelIndex].solution.Length} \u00d7 {LevelLibrary.GameLevels[levelIndex].solution.Length}");
                 size.AddToClassList("level-tile-size");
                 card.Add(size);
-
-                var state = new Label(completed ? copy.completedLabel : current ? copy.currentLevel : "");
-                state.AddToClassList("level-tile-state");
-                card.Add(state);
 
                 card.SetEnabled(!locked);
                 card.clicked += () => OnLevelClicked(levelIndex);

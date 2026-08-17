@@ -21,7 +21,6 @@
 
 .menu-title {
     font-size: 42px;            /* 装饰性主标题（规范 §9 保留） */
-    font-weight: 700;
     color: var(--c-text);
     letter-spacing: 6px;        /* P6：字距做层次（萌雅体单字重） */
     -unity-text-align: middle-center;
@@ -31,7 +30,6 @@
     margin-top: 6px;
     color: var(--c-text-2);
     font-size: 14px;            /* P9：≥14px 落基底达标 */
-    font-weight: 400;
     letter-spacing: 1px;
     -unity-text-align: middle-center;
 }
@@ -42,7 +40,6 @@
     width: 100%;
     max-width: 300px;
     margin-top: 24px;
-    gap: 10px;
 }
 
 /* 主菜单 How to play 固定宽度（原 UXML 内联样式迁入） */
@@ -70,15 +67,16 @@
 
 /* 瓦片：白卡无阴影（80 瓦片性能约束，规范 §3.2）；状态色见下 */
 .level-tile {
-    width: 64px;
-    height: 64px;
+    width: 80px;
+    height: 80px;
     align-items: center;
     justify-content: center;
     border-radius: var(--r-card);
     background-color: var(--c-card);
     color: var(--c-text);
     font-size: 18px;
-    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 10px;
 }
 
 /* hover：上浮 2px + 默认态微提亮（P10；状态色规则后置覆盖背景） */
@@ -110,23 +108,18 @@
 
 .level-tile-number {
     font-size: 20px;
-    font-weight: 700;
 }
 
 .level-tile-size {
-    font-size: 10px;
-    font-weight: 400;
+    font-size: 12px;
+
     opacity: 0.65;
 }
 
 .level-tile-state {
-    position: absolute;
-    top: 3px;
-    right: 6px;
-    font-size: 9px;
-    font-weight: 700;
+    font-size: 12px;
     color: #6E8B6E;
-    -unity-text-align: middle-right;
+    -unity-text-align: middle-center;
 }
 
 .level-tile.current .level-tile-state {
@@ -168,7 +161,6 @@
     width: 40px;
     color: var(--c-accent);
     font-size: 16px;
-    font-weight: 700;
     -unity-text-align: middle-left;
 }
 
@@ -176,14 +168,12 @@
     flex-grow: 1;
     color: var(--c-text-2);
     font-size: 13px;
-    font-weight: 400;
     -unity-text-align: middle-left;
 }
 
 .ranking-time {
     color: var(--c-text);
     font-size: 15px;
-    font-weight: 700;
     -unity-text-align: middle-right;
 }
 
@@ -218,14 +208,12 @@
 .settings-row-title {
     color: var(--c-text);
     font-size: 15px;
-    font-weight: 700;
 }
 
 .settings-row-description {
     margin-top: 2px;
     color: var(--c-text-2);     /* 白卡上 12px 达标（≈5.4:1） */
     font-size: 12px;
-    font-weight: 400;
 }
 
 .settings-toggle {
@@ -253,7 +241,6 @@
     background-color: #F0E4E4;
     color: var(--c-text-2);
     font-size: 13px;
-    font-weight: 400;
 }
 
 .language-chip:hover {
@@ -295,7 +282,6 @@
 .guide-card-title {
     color: var(--c-text);
     font-size: 17px;
-    font-weight: 700;
     letter-spacing: 1px;
 }
 
@@ -303,7 +289,6 @@
     margin-top: 6px;
     color: var(--c-text-2);
     font-size: 14px;
-    font-weight: 400;
     -unity-text-align: middle-left;
     white-space: normal;
 }

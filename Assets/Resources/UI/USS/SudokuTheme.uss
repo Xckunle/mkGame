@@ -81,7 +81,6 @@
 
 .page-title {
     font-size: 22px;
-    font-weight: 700;
     color: var(--c-text);
     letter-spacing: 2px;
     -unity-text-align: middle-center;
@@ -90,7 +89,6 @@
 .page-summary {
     color: var(--c-text-2);
     font-size: 14px;            /* P9：12px 落基底不达标，放大 ≥14px */
-    font-weight: 400;
     -unity-text-align: middle-center;
 }
 
@@ -105,7 +103,6 @@
     background-color: var(--c-accent);
     color: var(--c-text);
     font-size: 14px;
-    font-weight: 400;
 }
 
 .primary-button:hover {
@@ -133,7 +130,6 @@
     background-color: transparent;
     color: var(--c-accent);
     font-size: 14px;
-    font-weight: 400;
 }
 
 .menu-button:hover {
@@ -157,7 +153,6 @@
     background-color: transparent;
     color: var(--c-accent);
     font-size: 14px;
-    font-weight: 400;
 }
 
 .ghost-button:hover {
@@ -178,7 +173,6 @@
     background-color: rgba(201, 128, 128, 0.12);
     color: var(--c-error);
     font-size: 14px;
-    font-weight: 400;
 }
 
 .danger-button:hover {
@@ -201,7 +195,6 @@
     background-color: var(--c-card);
     color: var(--c-accent);
     font-size: 22px;
-    font-weight: 400;
 }
 
 .round-button:hover {
@@ -251,14 +244,12 @@
 
 .cat-count {
     font-size: 14px;
-    font-weight: 400;
     color: var(--c-text);
 }
 
 .cat-count strong {
     color: var(--c-success);
     font-size: 16px;
-    font-weight: 700;
 }
 
 .fish-status {
@@ -281,14 +272,12 @@
 .game-timer {
     color: var(--c-text-2);
     font-size: 13px;
-    font-weight: 400;
     -unity-text-align: middle-center;
 }
 
 .game-help-link {
     color: var(--c-accent);
     font-size: 12px;
-    font-weight: 400;
     -unity-text-align: middle-center;
 }
 
@@ -299,7 +288,6 @@
 .game-announcement {
     color: var(--c-text-2);
     font-size: 12px;
-    font-weight: 400;
     -unity-text-align: middle-center;
 }
 
@@ -321,6 +309,5 @@
     margin-top: 12px;
     color: var(--c-text-2);
     font-size: 14px;
-    font-weight: 400;
     -unity-text-align: middle-center;
 }

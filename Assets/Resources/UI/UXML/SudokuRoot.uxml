@@ -9,13 +9,13 @@
                 <ui:Image name="menu-cat" class="menu-cat" />
                 <ui:Label name="menu-title" text="猫咪数独" class="menu-title" />
                 <ui:Label name="menu-subtitle" text="给聪明猫奴的治愈系数独游戏。" class="menu-subtitle" />
-                <ui:VisualElement class="menu-actions">
+                <ui:VisualElement class="menu-actions" name="home-button">
                     <ui:Button name="btn-play" text="Play" class="primary-button" />
                     <ui:Button name="btn-daily" text="Daily Puzzle" class="menu-button" />
                     <ui:Button name="btn-ranking" text="Leaderboard" class="menu-button" />
                     <ui:Button name="btn-settings" text="Settings" class="menu-button" />
+                    <ui:Button name="btn-howto" text="How to play" class="menu-button" />
                 </ui:VisualElement>
-                <ui:Button name="btn-howto" text="How to play" class="menu-button" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="screen-levels" class="game-shell" style="display: none;">
