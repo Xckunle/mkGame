@@ -244,12 +244,18 @@
 }
 
 .cat-progress {
+    width: 24px;
+    height: 24px;
+    background-image: url("project://database/Assets/Art/Icons/Icon-Cat.png?fileID=2800000&guid=0ea14c14c4164fa41b490f600b1fc995&type=3#Icon-Cat");
+}
+
+.cat-count {
     font-size: 14px;
     font-weight: 400;
     color: var(--c-text);
 }
 
-.cat-progress strong {
+.cat-count strong {
     color: var(--c-success);
     font-size: 16px;
     font-weight: 700;
@@ -259,12 +265,15 @@
     overflow: visible;
 }
 
-.fish {
-    font-size: 20px;
+.Icon-Fish {
+    width: 20px;
+    height: 20px;
+    margin-right: 4px;
     opacity: 0.3;
+    background-image: url("project://database/Assets/Art/Icons/Icon-Fish.png?fileID=2800000&guid=68804f06f3121da4199f8b53b1da7137&type=3#Icon-Fish");
 }
 
-.fish.active {
+.Icon-Fish.active {
     opacity: 1;
 }
 

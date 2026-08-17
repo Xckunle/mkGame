@@ -68,19 +68,24 @@
 .puzzle-board {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     max-width: 480px;
     aspect-ratio: 1;
+    flex-shrink: 0;          /* 新增：防止被父级压缩 */
+    gap: 5px;                 /* 新增：与 C# 的 gap 假设对齐 */
     margin-top: 14px;
     padding-bottom: 16px;
     padding-top: 16px;
     padding-left: 18px;
-    gap: 5px; /* 与 GameplayController.LayoutCells 的 gap 常量保持一致 */
+    padding-right: 18px;
     border-width: 1px;
     border-color: var(--c-divider);
     border-radius: var(--r-card);
     background-color: var(--c-card);
 }
+
 
 /* 格子尺寸由代码精确计算（flexGrow=0），此规则仅负责内容对齐与底色 */
 .puzzle-cell {
@@ -127,7 +132,9 @@
 
 .cell-cat {
     display: none;
-    font-size: 26px;
+    width: 26px;
+    height: 26px;
+    background-image: url("project://database/Assets/Art/Icons/Icon-Cat.png?fileID=2800000&guid=0ea14c14c4164fa41b490f600b1fc995&type=3#Icon-Cat");
 }
 
 .puzzle-cell.is-cat .cell-cat {

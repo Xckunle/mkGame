@@ -16,16 +16,15 @@ namespace MKG.Sudoku.UI
     {
         private const float DoubleClickWindow = 0.3f;
         private const float SingleClickDelay = 0.22f;
-        private const string CatGlyph = "\U0001F431"; // 猫咪图标
         private const string MarkGlyph = "\u2715";     // 标记图标
 
         private readonly SudokuApp _app;
         private readonly VisualElement _screen;
         private readonly Label _title;
-        private readonly Label _catProgress;
-        private readonly Label _fish0;
-        private readonly Label _fish1;
-        private readonly Label _fish2;
+        private readonly Label _catCount;
+        private readonly Image _fish0;
+        private readonly Image _fish1;
+        private readonly Image _fish2;
         private readonly Label _timer;
         private readonly Label _announcement;
         private readonly VisualElement _boardElement;
@@ -78,10 +77,10 @@ namespace MKG.Sudoku.UI
             _screen = app.GetScreen(SudokuApp.Screens.Gameplay);
 
             _title = app.Query<Label>("game-title");
-            _catProgress = app.Query<Label>("cat-progress");
-            _fish0 = app.Query<Label>("fish-0");
-            _fish1 = app.Query<Label>("fish-1");
-            _fish2 = app.Query<Label>("fish-2");
+            _catCount = app.Query<Label>("cat-count");
+            _fish0 = app.Query<Image>("fish-0");
+            _fish1 = app.Query<Image>("fish-1");
+            _fish2 = app.Query<Image>("fish-2");
             _timer = app.Query<Label>("game-timer");
             _announcement = app.Query<Label>("game-announcement");
             _boardElement = app.Query<VisualElement>("puzzle-board");
@@ -466,7 +465,7 @@ namespace MKG.Sudoku.UI
                     mark.AddToClassList("cell-mark");
                     cell.Add(mark);
 
-                    var cat = new Label(CatGlyph);
+                    var cat = new Image();
                     cat.AddToClassList("cell-cat");
                     cell.Add(cat);
 
@@ -566,7 +565,7 @@ namespace MKG.Sudoku.UI
                 return;
             }
 
-            _catProgress.text = $"{CatGlyph} {_board.CatCount}/{_board.Size}";
+            _catCount.text = $"{_board.CatCount} / {_board.Size}";
 
             bool fish0 = _board.Hearts > 0;
             bool fish1 = _board.Hearts > 1;
