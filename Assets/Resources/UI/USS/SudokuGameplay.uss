@@ -75,9 +75,9 @@
     aspect-ratio: 1;
     flex-shrink: 0;          /* 新增：防止被父级压缩 */
     gap: 5px;                 /* 新增：与 C# 的 gap 假设对齐 */
-    margin-top: 14px;
-    padding-bottom: 16px;
-    padding-top: 16px;
+    margin-top: 30px;
+    padding-bottom: 30px;
+    padding-top: 30px;
     padding-left: 18px;
     padding-right: 18px;
     border-width: 1px;
@@ -111,14 +111,11 @@
     background-color: rgba(255, 255, 255, 0.42);
 }
 
-/* 猫格：白底 + 猫字符 */
-.puzzle-cell.is-cat {
-    background-color: var(--c-card);
-}
+/* 猫格：不覆盖底色，保留 .cell-region-N 区域色，仅显示猫字符 */
 
 /* 标记 glyph 定色（P5：#7A6666 深灰易读；本玩法无 given/user 数字填充）
    注意：默认 display:none（不占布局空间，cell 尺寸完全由 C# 精确控制），
-   由父级状态类 .is-marked / .is-cat 切换显示。 */
+   由父级状态类 .is-marked / .is-automarked 切换显示。 */
 .cell-mark {
     display: none;
     font-size: 20px;
@@ -141,8 +138,9 @@
     display: flex;
 }
 
-.puzzle-cell.is-automarked {
-    opacity: 0.55;
+/* 自动标记格：不透明，与手动标记一致显示 ✕ */
+.puzzle-cell.is-automarked .cell-mark {
+    display: flex;
 }
 
 /* 反馈态（500ms 消退过渡在 SudokuMotion.uss） */

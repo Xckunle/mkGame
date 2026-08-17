@@ -457,7 +457,7 @@ namespace MKG.Sudoku.UI
                     cell.AddToClassList("puzzle-cell");
                     cell.style.flexGrow = 0;
 
-                    // 通过区域样式类着色：优先级低于 :hover / .is-cat / .mistake，状态样式仍可覆盖。
+                    // 通过区域样式类着色：优先级低于 :hover / .mistake，状态样式仍可覆盖（.is-cat 不再覆盖底色）。
                     int region = _board.Level.regions[r][c] % LevelLibrary.RegionColors.Length;
                     cell.AddToClassList($"cell-region-{region}");
 
