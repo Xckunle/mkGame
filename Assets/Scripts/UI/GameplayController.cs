@@ -55,6 +55,7 @@ namespace MKG.Sudoku.UI
         private bool _tutorialSeen;
 
         private VisualElement[,] _cells;
+        private VisualElement _lastPlacedCell;
         private readonly Dictionary<(int, int), float> _lastClickTime = new Dictionary<(int, int), float>();
         private readonly Dictionary<(int, int), float> _pendingSingle = new Dictionary<(int, int), float>();
 
@@ -323,6 +324,7 @@ namespace MKG.Sudoku.UI
             }
 
             RefreshBoard();
+            SetLastPlacedHighlight(row, col);
             RefreshStatus();
             SetAnnouncement(isHint ? _app.Copy.hintUsed : _app.Copy.catPlaced);
             _app.Audio.PlayPlace();
@@ -345,6 +347,7 @@ namespace MKG.Sudoku.UI
             }
 
             RefreshBoard();
+            ClearLastPlacedHighlight();
             RefreshStatus();
             SetAnnouncement(_app.Copy.undo);
             _app.Audio.PlayMark();
@@ -405,6 +408,7 @@ namespace MKG.Sudoku.UI
             _accumulator = 0;
             _recordedScore = false;
             RefreshBoard();
+            ClearLastPlacedHighlight();
             RefreshStatus();
             SetAnnouncement(_app.Copy.doubleTap);
             _app.Save.ClearSession();
@@ -446,6 +450,7 @@ namespace MKG.Sudoku.UI
         private void BuildBoard()
         {
             _boardElement.Clear();
+            _lastPlacedCell = null;
             int size = _board.Size;
             _cells = new VisualElement[size, size];
 
@@ -460,6 +465,23 @@ namespace MKG.Sudoku.UI
                     // 通过区域样式类着色：优先级低于 :hover / .mistake，状态样式仍可覆盖（.is-cat 不再覆盖底色）。
                     int region = _board.Level.regions[r][c] % LevelLibrary.RegionColors.Length;
                     cell.AddToClassList($"cell-region-{region}");
+
+                    // 区域交界加粗分隔线：仅当右/下邻格跨区域时打标（不假设规整 3×3）。
+                    if (c + 1 < size && _board.Level.regions[r][c + 1] != _board.Level.regions[r][c])
+                    {
+                        cell.AddToClassList("cell-edge-r");
+                    }
+
+                    if (r + 1 < size && _board.Level.regions[r + 1][c] != _board.Level.regions[r][c])
+                    {
+                        cell.AddToClassList("cell-edge-b");
+                    }
+
+                    // hover 遮罩层：独立子元素叠加提亮，不替换区域底色（USS 中 background-color 是替换非叠加）。
+                    // 添加在 mark/cat 之前，保证内容层不被遮罩盖住。
+                    var overlay = new VisualElement();
+                    overlay.AddToClassList("cell-overlay");
+                    cell.Add(overlay);
 
                     var mark = new Label(MarkGlyph);
                     mark.AddToClassList("cell-mark");
@@ -502,7 +524,7 @@ namespace MKG.Sudoku.UI
                 return;
             }
 
-            // 间距 5px * (size - 1)（与 USS .puzzle-board 的 gap 一致）
+            // 间距 5px * (size - 1)：代码手算保证每行恰好 size 格（USS 不支持 gap，此处与样式无关）
             float gap = 5f;
             float available = contentWidth - gap * (_board.Size - 1);
             float cellSize = available / _board.Size;
@@ -542,6 +564,31 @@ namespace MKG.Sudoku.UI
                     RefreshCell(r, c);
                 }
             }
+        }
+
+        private void SetLastPlacedHighlight(int row, int col)
+        {
+            ClearLastPlacedHighlight();
+
+            VisualElement cell = _cells[row, col];
+            if (cell == null)
+            {
+                return;
+            }
+
+            cell.AddToClassList("is-last-placed");
+            _lastPlacedCell = cell;
+        }
+
+        private void ClearLastPlacedHighlight()
+        {
+            if (_lastPlacedCell == null)
+            {
+                return;
+            }
+
+            _lastPlacedCell.RemoveFromClassList("is-last-placed");
+            _lastPlacedCell = null;
         }
 
         private void RefreshCell(int row, int col)

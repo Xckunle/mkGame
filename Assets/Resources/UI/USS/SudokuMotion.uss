@@ -47,6 +47,13 @@
     scale: 0.97;                /* 按下反馈（原空值 transform 已补为独立 scale，P3） */
 }
 
+/* hover 遮罩淡入淡出（与 .puzzle-cell 同节奏 140ms） */
+.cell-overlay {
+    transition-property: opacity;
+    transition-duration: var(--t-cell);
+    transition-timing-function: ease-out;
+}
+
 /* 盘面生成：淡入上浮（320ms，动画登记表 P14） */
 .puzzle-cell.landing {
     transition-property: translate, background-color;
