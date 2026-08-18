@@ -16,7 +16,12 @@
     width: 150px;
     height: 150px;
     margin-top: 12px;
-    background-image: url("project://database/Assets/Art/Cat.png?fileID=2800000&guid=7679773058d883a48b055df993f9c7ed&type=3#Cat");
+    background-image: url("project://database/Assets/Art/mimodoku-cat-happy.png?fileID=2800000&guid=3b996617c4d456242b5c581fa38e2994&type=3#mimodoku-cat-happy");
+}
+
+/* 眨眼帧：由 UIAnim.CatIdle 在漂浮到顶部边界时切换该类实现眨眼 */
+.menu-cat--wink {
+    background-image: url("project://database/Assets/Art/mimodoku-cat-wink.png?fileID=2800000&guid=364e9904f97a284469284dcaf07b044d&type=3#mimodoku-cat-wink");
 }
 
 .menu-title {

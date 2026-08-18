@@ -22,6 +22,8 @@ namespace MKG.Sudoku.UI
             _screen.Q<Button>("btn-ranking").clicked += OnRanking;
             _screen.Q<Button>("btn-howto").clicked += OnHowTo;
             _screen.Q<Button>("btn-settings").clicked += OnSettings;
+
+            UIAnim.CatIdle(_app, app.Query<VisualElement>("menu-cat"));
         }
 
         public void Refresh()

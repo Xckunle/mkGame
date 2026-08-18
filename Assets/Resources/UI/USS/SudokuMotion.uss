@@ -101,9 +101,4 @@
     transition-timing-function: ease-out;
 }
 
-/* 菜单猫漂浮（装饰，保留原 1200ms 语义） */
-.menu-cat {
-    transition-property: translate;
-    transition-duration: 1200ms;
-    transition-timing-function: ease-out;
-}
+/* 菜单猫待机（漂浮+眨眼）改由 DOTween (UIAnim.CatIdle) 驱动，移除 USS transition 避免双驱动抖动 */

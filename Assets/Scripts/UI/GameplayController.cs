@@ -325,6 +325,7 @@ namespace MKG.Sudoku.UI
 
             RefreshBoard();
             SetLastPlacedHighlight(row, col);
+            UIAnim.CellStamp(_app, _cells[row, col]);
             RefreshStatus();
             SetAnnouncement(isHint ? _app.Copy.hintUsed : _app.Copy.catPlaced);
             _app.Audio.PlayPlace();
@@ -386,6 +387,7 @@ namespace MKG.Sudoku.UI
             }
 
             LogManager.Info($"LevelComplete levelId={_board.Level.id}, elapsed={_elapsedSeconds}s, hearts={_board.Hearts}, mode={_mode}");
+            UIAnim.Celebrate(_app, _cells);
             ShowDialog(DialogKind.Result);
         }
 
@@ -503,6 +505,7 @@ namespace MKG.Sudoku.UI
             // 以像素设置格子尺寸，让每行正好容纳 size 个格子。
             _boardElement.RegisterCallback<GeometryChangedEvent>(OnBoardGeometryChanged);
             LayoutCells();
+            UIAnim.CellLanding(_app, _cells);
         }
 
         private void OnBoardGeometryChanged(GeometryChangedEvent evt)
@@ -659,7 +662,7 @@ namespace MKG.Sudoku.UI
         {
             _dialogKind = kind;
             GameCopyText copy = _app.Copy;
-            _dialogOverlay.style.display = DisplayStyle.Flex;
+            UIAnim.PopDialogIn(_app, _dialogOverlay, _dialogOverlay.Q<VisualElement>("dialog-card"));
             LogManager.Info($"ShowDialog kind={kind}");
 
             switch (kind)
@@ -771,7 +774,7 @@ namespace MKG.Sudoku.UI
         private void CloseDialog()
         {
             _dialogKind = DialogKind.None;
-            _dialogOverlay.style.display = DisplayStyle.None;
+            UIAnim.PopDialogOut(_app, _dialogOverlay, _dialogOverlay.Q<VisualElement>("dialog-card"));
             LogManager.Debug("CloseDialog");
         }
 

@@ -742,7 +742,7 @@ PlayerSettings:
   webGLMemoryGeometricGrowthStep: 0.2
   webGLMemoryGeometricGrowthCap: 96
   webGLPowerPreference: 2
-  scriptingDefineSymbols: {}
+  scriptingDefineSymbols: { 1: DOTWEEN_UITOOLKIT, 2: DOTWEEN_UITOOLKIT, 7: DOTWEEN_UITOOLKIT, 9: DOTWEEN_UITOOLKIT, 10: DOTWEEN_UITOOLKIT, 11: DOTWEEN_UITOOLKIT, 12: DOTWEEN_UITOOLKIT, 14: DOTWEEN_UITOOLKIT, 15: DOTWEEN_UITOOLKIT, 16: DOTWEEN_UITOOLKIT }
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}

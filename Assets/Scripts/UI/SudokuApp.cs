@@ -29,6 +29,8 @@ namespace MKG.Sudoku.UI
         private SettingsController _settingsScreen;
         private HowToPlayController _howToPlay;
 
+        private string _currentScreen;
+
         public GameCopyText Copy => GameCopy.Get(_settings.Current.language);
         public GameLanguage Language => _settings.Current.language;
         public SaveService Save => _save;
@@ -108,19 +110,14 @@ namespace MKG.Sudoku.UI
 
         public void ShowScreen(string screenName)
         {
-            foreach (string candidate in new[]
+            if (screenName == _currentScreen)
             {
-                Screens.Home, Screens.Levels, Screens.Gameplay,
-                Screens.Ranking, Screens.Settings, Screens.HowTo,
-            })
-            {
-                VisualElement screen = _root.Q<VisualElement>(candidate);
-                if (screen != null)
-                {
-                    screen.style.display = candidate == screenName ? DisplayStyle.Flex : DisplayStyle.None;
-                }
+                return;
             }
 
+            string previous = _currentScreen;
+            _currentScreen = screenName;
+            UIAnim.TransitionTo(this, previous, screenName);
             LogManager.Info($"ShowScreen -> {screenName}");
         }
 
