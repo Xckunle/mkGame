@@ -11,9 +11,11 @@ namespace MKG.Sudoku.Core
     /// </summary>
     public sealed class GameCopyText
     {
+        public string needPrompt;
         public string autoMark;
         public string autoMarkDescription;
         public string backToGame;
+        public string homeTitle;
         public string cat;
         public string catPlaced;
         public string chooseLevel;
@@ -115,9 +117,11 @@ namespace MKG.Sudoku.Core
 
         public static readonly GameCopyText En = new GameCopyText
         {
+            needPrompt = "Need Help?",
             autoMark = "Automatic X marks",
             autoMarkDescription = "Mark impossible cells after placing a cat.",
             backToGame = "Back to game",
+            homeTitle = "Sudoku for Cats",
             cat = "Cat",
             catPlaced = "A cat found its perfect territory.",
             chooseLevel = "Choose a level",
@@ -197,9 +201,11 @@ namespace MKG.Sudoku.Core
 
         public static readonly GameCopyText Zh = new GameCopyText
         {
+            needPrompt = "需要帮助？",
             autoMark = "自动标记叉号",
             autoMarkDescription = "放猫后自动标记不能放猫的格子。",
             backToGame = "返回游戏",
+            homeTitle = "猫咪数独",
             cat = "猫咪",
             catPlaced = "猫咪找到了自己的专属领地。",
             chooseLevel = "选择关卡",

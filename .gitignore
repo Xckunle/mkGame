@@ -69,4 +69,7 @@ tools/*/obj/
 # Logs
 Logs/
 
+# Unity WebGL build output
+Release/
+
 # End of file

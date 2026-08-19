@@ -149,7 +149,6 @@
     display: none;
     width: 26px;
     height: 26px;
-    background-image: url("project://database/Assets/Art/Icons/Icon-Cat.png?fileID=2800000&guid=0ea14c14c4164fa41b490f600b1fc995&type=3#Icon-Cat");
 }
 
 .puzzle-cell.is-cat .cell-cat {

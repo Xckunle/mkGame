@@ -22,6 +22,7 @@ namespace MKG.Sudoku.UI
         private readonly VisualElement _screen;
         private readonly Label _title;
         private readonly Label _catCount;
+        private readonly Label _needPrompt;
         private readonly Image _fish0;
         private readonly Image _fish1;
         private readonly Image _fish2;
@@ -83,6 +84,7 @@ namespace MKG.Sudoku.UI
             _fish1 = app.Query<Image>("fish-1");
             _fish2 = app.Query<Image>("fish-2");
             _timer = app.Query<Label>("game-timer");
+            _needPrompt = app.Query<Label>("game-help-link");
             _announcement = app.Query<Label>("game-announcement");
             _boardElement = app.Query<VisualElement>("puzzle-board");
 
@@ -242,6 +244,7 @@ namespace MKG.Sudoku.UI
             _ruleColor.text = copy.guideColorTitle;
             _ruleLine.text = copy.guideColumnTitle;
             _ruleTouch.text = copy.guideTouchTitle;
+            _needPrompt.text = copy.needPrompt;
             RefreshStatus();
         }
 
@@ -491,6 +494,7 @@ namespace MKG.Sudoku.UI
 
                     var cat = new Image();
                     cat.AddToClassList("cell-cat");
+                    cat.style.backgroundImage = new StyleBackground(SudokuApp.IconCat);
                     cell.Add(cat);
 
                     int row = r;

@@ -247,7 +247,7 @@ namespace MKG.Sudoku.UI
 
             Kill(menuCat);
             menuCat.style.translate = new Translate(0f, 0f, 0f);
-            menuCat.RemoveFromClassList("menu-cat--wink");
+            SetMenuCatImage(menuCat, SudokuApp.MenuCatHappy);
 
             Sequence seq = DOTween.Sequence();
             seq.SetTarget(menuCat);
@@ -255,15 +255,22 @@ namespace MKG.Sudoku.UI
             seq.Append(menuCat.DOMoveY(-amplitude, drift).SetEase(Ease.InOutSine));
             // 顶部停顿 + 眨眼
             seq.AppendInterval(pauseTop);
-            seq.AppendCallback(() => menuCat.AddToClassList("menu-cat--wink"));
+            seq.AppendCallback(() => SetMenuCatImage(menuCat, SudokuApp.MenuCatWink));
             seq.AppendInterval(blinkClose);
-            seq.AppendCallback(() => menuCat.RemoveFromClassList("menu-cat--wink"));
+            seq.AppendCallback(() => SetMenuCatImage(menuCat, SudokuApp.MenuCatHappy));
             seq.AppendInterval(blinkOpen + pauseTop);
             // 下飘
             seq.Append(menuCat.DOMoveY(0f, drift).SetEase(Ease.InOutSine));
             // 底部短暂停留后循环
             seq.AppendInterval(pauseTop);
             seq.SetLoops(-1, LoopType.Restart);
+        }
+
+        private static void SetMenuCatImage(VisualElement element, Texture2D texture)
+        {
+            if (element == null || texture == null)
+                return;
+            element.style.backgroundImage = new StyleBackground(texture);
         }
     }
 }

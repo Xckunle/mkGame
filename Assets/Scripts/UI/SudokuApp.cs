@@ -69,6 +69,8 @@ namespace MKG.Sudoku.UI
             _root.style.flexGrow = 1;
             _uiDocument.rootVisualElement.Add(_root);
 
+            LoadStyleSheets();
+            ApplyRuntimeResources();
             ApplyReducedMotion();
 
             _home = new HomeController(this);
@@ -153,6 +155,69 @@ namespace MKG.Sudoku.UI
             _settings.SetReducedMotion(value);
             ApplyReducedMotion();
             LogManager.Info($"SetReducedMotion -> {value}");
+        }
+
+        // -- 样式表 / 字体 / 图片加载（打包后 project:// 引用失效，改为 Resources 加载） --
+
+        private static readonly string[] StyleSheetPaths =
+        {
+            "UI/USS/SudokuTheme",
+            "UI/USS/SudokuPanels",
+            "UI/USS/SudokuGameplay",
+            "UI/USS/SudokuMotion",
+        };
+
+        public static Font AppFont { get; private set; }
+        public static Texture2D IconCat { get; private set; }
+        public static Texture2D IconFish { get; private set; }
+        public static Texture2D MenuCatHappy { get; private set; }
+        public static Texture2D MenuCatWink { get; private set; }
+
+        private void LoadStyleSheets()
+        {
+            foreach (string path in StyleSheetPaths)
+            {
+                StyleSheet sheet = Resources.Load<StyleSheet>(path);
+                if (sheet == null)
+                {
+                    LogManager.Error($"StyleSheet not found: {path}");
+                    continue;
+                }
+                _root.styleSheets.Add(sheet);
+            }
+        }
+
+        private void ApplyRuntimeResources()
+        {
+            AppFont = LoadResource<Font>("Fonts/mengyati");
+            IconCat = LoadResource<Texture2D>("Icons/Icon-Cat");
+            IconFish = LoadResource<Texture2D>("Icons/Icon-Fish");
+            MenuCatHappy = LoadResource<Texture2D>("Art/mimodoku-cat-happy");
+            MenuCatWink = LoadResource<Texture2D>("Art/mimodoku-cat-wink");
+
+            if (AppFont != null)
+                _root.style.unityFont = AppFont;
+
+            SetBackgroundImage("menu-cat", MenuCatHappy);
+            SetBackgroundImage("cat-progress", IconCat);
+            for (int i = 0; i < 3; i++)
+                SetBackgroundImage($"fish-{i}", IconFish);
+        }
+
+        private T LoadResource<T>(string path) where T : UnityEngine.Object
+        {
+            T asset = Resources.Load<T>(path);
+            if (asset == null)
+                LogManager.Error($"Resource not found: {path}");
+            return asset;
+        }
+
+        private void SetBackgroundImage(string elementName, Texture2D texture)
+        {
+            VisualElement element = _root.Q(elementName);
+            if (element == null || texture == null)
+                return;
+            element.style.backgroundImage = new StyleBackground(texture);
         }
 
         public void ApplyReducedMotion()

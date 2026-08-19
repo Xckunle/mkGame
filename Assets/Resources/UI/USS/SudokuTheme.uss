@@ -5,8 +5,6 @@
 
 /* ---------- 设计 tokens（规范 §7） ---------- */
 :root {
-    -unity-font: url("project://database/Assets/Art/Fonts/mengyati.ttf?fileID=12800000&guid=6e103e62a1c6d8a4b91fd12fa6c22b43&type=3#mengyati");
-
     /* 色彩 */
     --c-page: #F8F2F2;          /* 页面外层背景（最浅） */
     --c-base: #ECD9D9;          /* 主内容区基底（暖米） */
@@ -102,7 +100,7 @@
     border-radius: var(--r-button);
     background-color: var(--c-accent);
     color: var(--c-text);
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .primary-button:hover {
@@ -129,7 +127,7 @@
     border-radius: var(--r-button);
     background-color: transparent;
     color: var(--c-accent);
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .menu-button:hover {
@@ -239,7 +237,6 @@
 .cat-progress {
     width: 24px;
     height: 24px;
-    background-image: url("project://database/Assets/Art/Icons/Icon-Cat.png?fileID=2800000&guid=0ea14c14c4164fa41b490f600b1fc995&type=3#Icon-Cat");
 }
 
 .cat-count {
@@ -261,7 +258,6 @@
     height: 20px;
     margin-right: 4px;
     opacity: 0.3;
-    background-image: url("project://database/Assets/Art/Icons/Icon-Fish.png?fileID=2800000&guid=68804f06f3121da4199f8b53b1da7137&type=3#Icon-Fish");
 }
 
 .Icon-Fish.active {

@@ -29,7 +29,7 @@ namespace MKG.Sudoku.UI
         public void Refresh()
         {
             GameCopyText copy = _app.Copy;
-            _screen.Q<Label>("menu-title").text = "猫咪数独";
+            _screen.Q<Label>("menu-title").text = copy.homeTitle;
             _subtitle.text = copy.homeSubtitle;
             _screen.Q<Button>("btn-play").text = copy.levels;
             _screen.Q<Button>("btn-daily").text = copy.dailyPuzzle;

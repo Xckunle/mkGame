@@ -14,12 +14,14 @@ namespace MKG.Sudoku.UI
         private readonly SudokuApp _app;
         private readonly VisualElement _grid;
         private readonly Label _summary;
+        private readonly Label _title;
 
         public LevelSelectController(SudokuApp app)
         {
             _app = app;
             _grid = app.Query<VisualElement>("level-grid");
             _summary = app.Query<Label>("levels-summary");
+            _title = app.Query<Label>("levels-title");
 
             app.Query<Button>("btn-back-levels").clicked += () =>
             {
@@ -36,7 +38,7 @@ namespace MKG.Sudoku.UI
             int total = LevelLibrary.GameLevels.Length;
 
             _summary.text = $"{progress.unlockedLevelIndex + 1} / {total}";
-
+            _title.text = copy.levels;
             _grid.Clear();
             for (int index = 0; index < total; index++)
             {

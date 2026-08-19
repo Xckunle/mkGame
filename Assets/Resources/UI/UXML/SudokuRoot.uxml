@@ -1,8 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/Resources/UI/USS/SudokuGameplay.uss?fileID=7433441132597879392&amp;guid=0279a9e3abcf3a249ab3a231940ec1a8&amp;type=3#SudokuGameplay" />
-    <Style src="project://database/Assets/Resources/UI/USS/SudokuMotion.uss?fileID=7433441132597879392&amp;guid=6eb13b4c960dab24291ff68fe79d60ab&amp;type=3#SudokuMotion" />
-    <Style src="project://database/Assets/Resources/UI/USS/SudokuPanels.uss?fileID=7433441132597879392&amp;guid=9542d799cddaee144b67af44402d1759&amp;type=3#SudokuPanels" />
-    <Style src="project://database/Assets/Resources/UI/USS/SudokuTheme.uss?fileID=7433441132597879392&amp;guid=77fff5691aacf2e44909a31dfe0a53b7&amp;type=3#SudokuTheme" />
     <ui:VisualElement name="app-root" class="game-app">
         <ui:VisualElement name="screen-home" class="game-shell">
             <ui:VisualElement class="menu-panel">
@@ -21,7 +17,7 @@
         <ui:VisualElement name="screen-levels" class="game-shell" style="display: none;">
             <ui:VisualElement class="page-header">
                 <ui:Button name="btn-back-levels" text="‹" class="round-button" />
-                <ui:Label text="Levels" class="page-title" />
+                <ui:Label name="levels-title" text="Levels" class="page-title" />
                 <ui:Label name="levels-summary" text="0 / 80" class="page-summary" />
             </ui:VisualElement>
             <ui:VisualElement class="level-select-panel">
